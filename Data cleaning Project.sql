@@ -14,6 +14,7 @@ SELECT * FROM layoff_staging;
 -- 3. Look at null values and see what 
 -- 4. remove any columns and rows that are not necessary - few ways
 
+-- 1. Duplicates Removing.
 SELECT *,
 ROW_NUMBER() OVER(
 PARTITION BY company, location, industry, 
@@ -126,6 +127,8 @@ SET date = STR_TO_DATE(`date`, '%m/%d/%Y');
 ALTER TABLE layoff_staging2
 MODIFY COLUMN `date` DATE;
 
+-- 3. Removing Blank and NULL.
+
 SELECT * 
 FROM layoff_staging2
 WHERE total_laid_off IS NULL 
@@ -159,6 +162,8 @@ WHERE t1.industry IS NULL
 AND t2.industry IS NOT NULL;
 
 SELECT * FROM layoff_staging2;
+
+-- 4.Removing Extra columns.
 
 ALTER TABLE layoff_staging2
 DROP COLUMN row_num;
